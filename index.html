@@ -3,225 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pantera Negra | Porto Exclusive</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@100;300;400&display=swap" rel="stylesheet">
+    <title>Pantera Negra | Porto Signature Dining</title>
+    <!-- Fonts de Luxo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         :root {
-            --gold: #d4af37;
-            --black: #000000;
-            --dark-gray: #0a0a0a;
-            --soft-white: #f4f4f4;
+            --gold: #c5a02a;
+            --light-gold: #e5c05b;
+            --pure-black: #050505;
+            --soft-black: #0d0d0d;
+            --text-gray: #e0e0e0;
+            --deep-gray: #1a1a1a;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background-color: var(--black);
-            color: var(--soft-white);
-            font-family: 'Montserrat', sans-serif;
+            background-color: var(--pure-black);
+            color: var(--text-gray);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
             overflow-x: hidden;
-            scroll-behavior: smooth;
         }
 
-        /* --- ANIMAÇÃO DE ENTRADA (4 SEGUNDOS) --- */
-        #intro-loader {
+        /* --- INTRO ANIMATION (4 SEGUNDOS) --- */
+        #intro-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--black);
-            z-index: 9999;
+            background: var(--pure-black);
+            z-index: 10000;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            animation: fadeOutIntro 1s forwards 4.5s;
+            animation: fadeOut 1s forwards 4.2s;
         }
 
-        .bridge-svg {
-            width: 300px;
+        .bridge-container { width: 400px; max-width: 80%; }
+        
+        .bridge-path {
             fill: none;
             stroke: var(--gold);
-            stroke-width: 1.5;
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 1000;
-            animation: drawBridge 4s ease-in-out forwards;
+            stroke-width: 0.8;
+            stroke-dasharray: 1500;
+            stroke-dashoffset: 1500;
+            animation: drawLine 4s ease-in-out forwards;
         }
 
-        @keyframes drawBridge { to { stroke-dashoffset: 0; } }
-        @keyframes fadeOutIntro { to { opacity: 0; visibility: hidden; } }
+        @keyframes drawLine { to { stroke-dashoffset: 0; } }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
 
-        /* --- HEADER --- */
-        header {
+        /* --- NAVIGATION --- */
+        nav {
             position: fixed;
-            top: 0; width: 100%; padding: 30px 10%;
+            top: 0; width: 100%; padding: 40px 8%;
             display: flex; justify-content: space-between; align-items: center;
-            z-index: 1000; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            z-index: 1000; transition: 0.5s;
+        }
+        nav.scrolled { background: rgba(5,5,5,0.95); padding: 20px 8%; border-bottom: 1px solid rgba(197, 160, 42, 0.2); }
+        
+        .logo { 
+            font-family: 'Cinzel'; font-size: 1.8rem; color: var(--gold); 
+            text-decoration: none; font-weight: 700; letter-spacing: 4px;
         }
 
-        .logo { font-family: 'Cormorant Garamond'; font-size: 2rem; color: var(--gold); text-decoration: none; font-weight: 600; letter-spacing: 2px; }
-
-        /* --- HERO SECTION --- */
+        /* --- HERO --- */
         .hero {
             height: 100vh;
-            display: flex; justify-content: center; align-items: center;
-            text-align: center; background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=1920&auto=format&fit=crop'); 
+            background-size: cover; background-position: center;
         }
 
-        .hero-title h1 { 
-            font-family: 'Cormorant Garamond'; font-size: 6rem; font-style: italic; margin-bottom: 10px;
-            background: linear-gradient(to bottom, #fff, #d4af37);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        .hero h1 { 
+            font-family: 'Cinzel'; font-size: 5rem; color: var(--gold); 
+            margin-bottom: 15px; letter-spacing: 10px; text-transform: uppercase;
         }
-        .hero-title p { letter-spacing: 8px; text-transform: uppercase; color: var(--gold); font-size: 0.9rem; }
+        .hero p { font-size: 1.2rem; letter-spacing: 6px; text-transform: uppercase; color: #fff; }
 
-        /* --- QUEM SOMOS --- */
-        .about { padding: 150px 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-        .about-text h2 { font-family: 'Cormorant Garamond'; font-size: 3.5rem; color: var(--gold); margin-bottom: 30px; }
-        .about-text p { line-height: 2; color: #ccc; margin-bottom: 20px; }
-        .about-img img { 
-            width: 100%; height: 600px; object-fit: cover; 
-            border: 1px solid var(--gold); padding: 10px; filter: grayscale(30%);
+        /* --- SECTION: QUEM SOMOS --- */
+        .about-section { 
+            padding: 120px 8%; 
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; 
+        }
+        .about-text h2 { 
+            font-family: 'Cinzel'; font-size: 3rem; color: var(--gold); margin-bottom: 30px; 
+        }
+        .about-text p { font-size: 1.1rem; margin-bottom: 25px; font-weight: 200; }
+
+        .about-image { position: relative; }
+        .about-image img { 
+            width: 100%; height: 650px; object-fit: cover; 
+            border: 1px solid var(--gold); filter: contrast(1.1) brightness(0.8);
+        }
+        .about-image::after {
+            content: ''; position: absolute; top: 20px; left: 20px;
+            width: 100%; height: 100%; border: 1px solid rgba(197, 160, 42, 0.3); z-index: -1;
         }
 
-        /* --- MENU CATEGORIAS --- */
-        .menu-section { padding: 100px 10%; background: var(--dark-gray); }
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 50px; margin-top: 50px; }
-        .category-title { 
-            font-family: 'Cormorant Garamond'; color: var(--gold); font-size: 2.2rem; 
-            border-bottom: 1px solid #333; margin-bottom: 30px; padding-bottom: 10px;
+        /* --- SECTION: MENU --- */
+        .menu-section { padding: 120px 8%; background-color: var(--soft-black); }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-family: 'Cinzel'; font-size: 3.5rem; color: var(--gold); }
+        
+        .menu-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+            gap: 60px; 
         }
-        .menu-item { display: flex; justify-content: space-between; margin-bottom: 25px; transition: 0.3s; }
-        .menu-item:hover { transform: translateX(10px); }
-        .item-name { font-weight: 400; font-size: 1.1rem; }
-        .item-desc { font-size: 0.7rem; color: #777; text-transform: uppercase; margin-top: 5px; }
-        .item-price { font-family: 'Cormorant Garamond'; color: var(--gold); font-size: 1.2rem; }
-
-        /* --- GOOGLE REVIEWS --- */
-        .reviews { padding: 100px 10%; text-align: center; }
-        .review-card { 
-            background: #050505; border: 1px solid #222; padding: 40px; 
-            display: inline-block; width: 300px; margin: 20px; text-align: left;
+        .menu-category h3 { 
+            font-family: 'Cinzel'; color: var(--gold); font-size: 1.8rem; 
+            margin-bottom: 40px; border-bottom: 1px solid var(--deep-gray); padding-bottom: 10px;
         }
-        .stars { color: var(--gold); margin-bottom: 15px; }
-        .review-text { font-style: italic; font-size: 0.9rem; color: #bbb; }
-        .reviewer { margin-top: 20px; color: var(--gold); font-weight: bold; font-size: 0.8rem; }
+        .menu-item { display: flex; justify-content: space-between; margin-bottom: 35px; border-bottom: 1px solid #1a1a1a; padding-bottom: 15px; }
+        .item-info h4 { font-size: 1.1rem; color: #fff; text-transform: uppercase; margin-bottom: 5px; }
+        .item-info p { font-size: 0.85rem; color: #888; font-style: italic; }
+        .item-price { color: var(--gold); font-family: 'Cinzel'; font-weight: bold; font-size: 1.1rem; }
 
-        /* --- FOOTER --- */
-        footer { padding: 50px; text-align: center; border-top: 1px solid #1a1a1a; font-size: 0.7rem; letter-spacing: 2px; }
+        /* --- REVIEWS --- */
+        .reviews-section { padding: 120px 8%; text-align: center; }
+        .review-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+        .review-card { background: var(--deep-gray); padding: 40px; border-radius: 2px; text-align: left; transition: 0.3s; }
+        .review-card:hover { transform: translateY(-10px); border: 1px solid var(--gold); }
+        .stars { color: var(--gold); margin-bottom: 20px; }
+        .review-text { font-style: italic; color: #ccc; margin-bottom: 20px; }
+        .reviewer { font-weight: bold; color: var(--gold); text-transform: uppercase; font-size: 0.8rem; }
 
-        @media (max-width: 900px) {
-            .about { grid-template-columns: 1fr; }
-            .hero-title h1 { font-size: 3.5rem; }
+        footer { padding: 60px; text-align: center; background: #000; color: #444; font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 1024px) {
+            .about-section { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .review-container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Intro de 4 Segundos -->
-    <div id="intro-loader">
-        <svg class="bridge-svg" viewBox="0 0 200 80">
-            <!-- Desenho estilizado da Ponte D. Luis I -->
-            <path d="M10,60 L190,60 M10,60 Q100,0 190,60 M30,60 L30,40 M60,60 L60,25 M100,60 L100,15 M140,60 L140,25 M170,60 L170,40" />
-        </svg>
-        <p style="color: var(--gold); margin-top: 20px; letter-spacing: 5px; font-size: 0.6rem;">INVITÁVEL PORTO</p>
+    <!-- Intro Animation -->
+    <div id="intro-overlay">
+        <div class="bridge-container">
+            <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ponte D. Luís I Detalhada -->
+                <path class="bridge-path" d="
+                    M 10,80 L 190,80 
+                    M 10,40 L 190,40 
+                    M 30,80 L 30,40 M 170,80 L 170,40
+                    M 10,80 Q 100,-20 190,80
+                    M 45,80 L 45,55 M 65,80 L 65,42 M 85,80 L 85,36 
+                    M 115,80 L 115,36 M 135,80 L 135,42 M 155,80 L 155,55
+                " />
+            </svg>
+            <p style="text-align: center; color: var(--gold); font-family: 'Cinzel'; letter-spacing: 5px; margin-top: 20px;">Porto</p>
+        </div>
     </div>
 
-    <header>
+    <nav id="navbar">
         <a href="#" class="logo">PANTERA NEGRA</a>
-    </header>
+        <div style="color: var(--gold); font-size: 0.7rem; letter-spacing: 3px;">EXCLUSIVO • PRIVADO</div>
+    </nav>
 
     <section class="hero">
-        <div class="hero-title" data-aos="fade-up" data-aos-duration="2000">
-            <p>Signature Cocktail & Fine Dining</p>
+        <div data-aos="fade-up" data-aos-duration="2000">
+            <p>O Cocktail de Assinatura</p>
             <h1>Ébano & Ouro</h1>
-            <p style="color: white; letter-spacing: 3px;">Uma gota de mistério em cada gole</p>
+            <p>Uma experiência sensorial na Invicta</p>
         </div>
     </section>
 
-    <section class="about" id="quem-somos">
+    <section class="about-section">
         <div class="about-text" data-aos="fade-right">
-            <span>A Herança da Invicta</span>
             <h2>Quem Somos?</h2>
-            <p>O Pantera Negra não é apenas um restaurante; é um santuário de exclusividade no Porto. Nascido da paixão pelo detalhe e pelo luxo discreto, oferecemos um refúgio onde a gastronomia de vanguarda se cruza com a história da cidade.</p>
-            <p>Aqui, cada prato conta uma história e cada cocktail é uma obra de arte líquida, servida num ambiente onde o preto absoluto realça o brilho da sua experiência.</p>
+            <p>No coração pulsante do Porto, o <strong>Pantera Negra</strong> redefine o conceito de <em>fine dining</em>. Somos um refúgio de mistério, onde a força do granito portuense se encontra com a delicadeza da alta gastronomia internacional.</p>
+            <p>A nossa filosofia baseia-se na exclusividade absoluta. Com apenas 12 mesas por noite, garantimos que cada detalhe, desde o cristal do copo até à temperatura do Wagyu, seja executado com perfeição cirúrgica.</p>
+            <p>Aqui, a noite não termina na refeição; ela começa na primeira nota de fumo do nosso Lounge de Charutos.</p>
         </div>
-        <div class="about-img" data-aos="fade-left">
-            <!-- A TUA IMAGEM AQUI -->
+        <div class="about-image" data-aos="fade-left">
+            <!-- A TUA IMAGEM -->
             <img src="imagem_2026-04-20_200427155.png" alt="Interior Pantera Negra">
         </div>
     </section>
 
     <section class="menu-section">
-        <div style="text-align: center; margin-bottom: 80px;">
-            <h2 style="font-family: 'Cormorant Garamond'; font-size: 3rem;">O Menu de Assinatura</h2>
+        <div class="section-header">
+            <h2>O Menu Executivo</h2>
         </div>
-
+        
         <div class="menu-grid">
             <!-- Entradas -->
-            <div data-aos="fade-up">
-                <h3 class="category-title">Entradas</h3>
+            <div class="menu-category" data-aos="fade-up">
+                <h3>Entradas de Mar</h3>
                 <div class="menu-item">
-                    <div><div class="item-name">Tártaro de Atum Bluefin</div><div class="item-desc">Abacate, sésamo preto e ouro comestível</div></div>
-                    <span class="item-price">38€</span>
+                    <div class="item-info">
+                        <h4>Caviar Almas Gold</h4>
+                        <p>Ouro comestível, blinis de trigo e creme fraiche.</p>
+                    </div>
+                    <span class="item-price">140€</span>
                 </div>
                 <div class="menu-item">
-                    <div><div class="item-name">Ceviche de Lagostim</div><div class="item-desc">Leite de tigre de yuzu e malagueta</div></div>
-                    <span class="item-price">42€</span>
+                    <div class="item-info">
+                        <h4>Ostras da Ria Formosa</h4>
+                        <p>Espuma de champanhe e pérolas de limão.</p>
+                    </div>
+                    <span class="item-price">45€</span>
                 </div>
             </div>
 
             <!-- Pratos Principais -->
-            <div data-aos="fade-up" data-aos-delay="200">
-                <h3 class="category-title">Pratos Principais</h3>
+            <div class="menu-category" data-aos="fade-up" data-aos-delay="200">
+                <h3>Pratos Principais</h3>
                 <div class="menu-item">
-                    <div><div class="item-name">Wagyu A5 ao Carvão</div><div class="item-desc">Puré de batata trufado e redução de Porto</div></div>
-                    <span class="item-price">125€</span>
+                    <div class="item-info">
+                        <h4>Wagyu A5 Kobe</h4>
+                        <p>Pura casta japonesa, trufa negra e sal de Maldon.</p>
+                    </div>
+                    <span class="item-price">185€</span>
                 </div>
                 <div class="menu-item">
-                    <div><div class="item-name">Black Cod Assado</div><div class="item-desc">Miso doce, pak choi e caldo de dashi</div></div>
-                    <span class="item-price">88€</span>
-                </div>
-            </div>
-
-            <!-- Bebidas Signature -->
-            <div data-aos="fade-up" data-aos-delay="400">
-                <h3 class="category-title">Bebidas de Culto</h3>
-                <div class="menu-item">
-                    <div><div class="item-name">Pantera Negra Martini</div><div class="item-desc">Gin Premium, carvão ativado e essência de violeta</div></div>
-                    <span class="item-price">25€</span>
-                </div>
-                <div class="menu-item">
-                    <div><div class="item-name">Vintage Port 1994</div><div class="item-desc">Uma seleção exclusiva das caves do Douro</div></div>
-                    <span class="item-price">45€ (Cálice)</span>
+                    <div class="item-info">
+                        <h4>Lagosta Azul Grelhada</h4>
+                        <p>Manteiga noisette e baunilha de Madagáscar.</p>
+                    </div>
+                    <span class="item-price">110€</span>
                 </div>
             </div>
 
-            <!-- Sobremesas & Charutos -->
-            <div data-aos="fade-up" data-aos-delay="600">
-                <h3 class="category-title">Finalização</h3>
+            <!-- Bebidas -->
+            <div class="menu-category" data-aos="fade-up" data-aos-delay="400">
+                <h3>Bebidas de Culto</h3>
                 <div class="menu-item">
-                    <div><div class="item-name">Esfera de Chocolate 80%</div><div class="item-desc">Praliné de avelã e fumo de carvalho</div></div>
-                    <span class="item-price">22€</span>
+                    <div class="item-info">
+                        <h4>Cocktail Pantera Negra</h4>
+                        <p>Gin Negro, essência de violeta e fumo de carvalho.</p>
+                    </div>
+                    <span class="item-price">28€</span>
                 </div>
                 <div class="menu-item">
-                    <div><div class="item-name">Cohiba Behike 52</div><div class="item-desc">Reserva limitada (Disponível no Terrace)</div></div>
-                    <span class="item-price">150€</span>
+                    <div class="item-info">
+                        <h4>Porto Vintage 1970</h4>
+                        <p>Seleção exclusiva da garrafeira privada.</p>
+                    </div>
+                    <span class="item-price">95€</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="reviews">
-        <h2 style="font-family: 'Cormorant Garamond'; font-size: 2.5rem; margin-bottom: 50px;">Avaliações Google</h2>
-        <div class="review-card" data-aos="zoom-in">
-            <div class="stars">★★★★★</div>
-            <p class="review-text">"A melhor experiência gastronómica do Porto. A atmosfera é inigualável e o serviço é de uma elegância rara."</p>
-            <p class="reviewer">— Ricardo Santos</p>
+    <section class="reviews-section">
+        <h2 style="font-family: 'Cinzel'; color: var(--gold); font-size: 2.5rem;">Google Reviews</h2>
+        <div class="review-container">
+            <div class="review-card" data-aos="zoom-in">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Uma experiência transcendental. O design é de cortar a respiração e a comida é arte pura."</p>
+                <p class="reviewer">Afonso Guimarães</p>
+            </div>
+            <div class="review-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"O melhor restaurante do Porto para quem procura luxo e privacidade real. O cocktail é obrigatório."</p>
+                <p class="reviewer">Mariana Silva</p>
+            </div>
+            <div class="review-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Atendimento impecável. Cada detalhe foi pensado. Caro, mas vale cada cêntimo."</p>
+                <p class="reviewer">João Pedro F.</p>
+            </div>
         </div>
-        <div class="review-card" data-aos="zoom-in" data-aos-delay="200">
-            <div class="stars">★★★★★</div>
-            <p class="review-text">"O cocktail Pantera Negra é algo que todos devem provar uma vez na vida. Decoração deslumbrante."</p>
-            <p class="reviewer">— Sofia Alvelos</p>
-        </div>
-        <div class="review-card" data-aos="zoom-in" data-aos-delay="400">
-            <di
+    </section>
+
+    <footer>
+        &copy; 2026 PANTERA NEGRA - PORTO | EXCLUSIVIDADE ABSOLUTA
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>
