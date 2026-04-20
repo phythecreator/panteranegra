@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantera Negra | Gastronomia de Elite</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <!-- AOS Library for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-black: #0a0a0a;
+            --soft-black: #1a1a1a;
+            --white: #ffffff;
+            --gray: #888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-black);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-logo {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            transition: 0.5s;
+        }
+
+        nav.scrolled {
+            padding: 15px 10%;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 40px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        /* --- Sections General --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--gold);
+        }
+
+        .section-title span {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        /* --- About Section --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border: 1px solid var(--gold);
+            padding: 15px;
+        }
+
+        /* --- Menu Teaser --- */
+        .menu-preview {
+            background-color: var(--soft-black);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-item {
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 20px;
+            transition: 0.4s;
+        }
+
+        .menu-item:hover {
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .menu-header h3 {
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+
+        .price {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .menu-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* --- Reservation Button --- */
+        .btn-reserve {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: 0.5s;
+            margin-top: 40px;
+        }
+
+        .btn-reserve:hover {
+            background-color: var(--gold);
+            color: var(--dark-black);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 60px 10%;
+            background-color: #050505;
+            text-align: center;
+            border-top: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .about-content { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">Pantera Negra</a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">O Conceito</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#reservas">Reservas</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div data-aos="fade-up" data-aos-duration="1500">
+            <p>A Experiência Suprema</p>
+            <h1>Pantera Negra</h1>
+            <a href="#reservas" class="btn-reserve">Reservar Mesa</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c5a059" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre">
+        <div class="section-title" data-aos="fade-up">
+            <span>Essência</span>
+            <h2>Onde a Noite Ganha Sabor</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-image" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1550966841-3962fca89658?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Luxuoso">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <p>No Pantera Negra, não servimos apenas refeições; orquestramos experiências sensoriais privadas para os paladares mais exigentes do mundo.</p>
+                <p>Com um design inspirado na elegância furtiva e no mistério da pantera, o nosso espaço oferece uma atmosfera de exclusividade absoluta, onde o brilho do ouro encontra a profundidade do ébano.</p>
+                <p>Cada ingrediente é selecionado sob critérios de raridade e frescura inigualáveis, transformados em obras de arte pelo nosso Chef Executivo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Teaser -->
+    <section class="menu-preview" id="menu">
+        <div class="section-title" data-aos="fade-up">
+            <span>Seleção do Chef</span>
+            <h2>Degustação Assinatura</h2>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item" data-aos="zoom-in">
+                <div class="menu-header">
+                    <h3>Caviar Almas Ouro</h3>
+                    <span class="price">240€</span>
+                </div>
+                <p class="menu-desc">Reserva especial, servido com blinis de trigo sarraceno e creme fraiche artesanal.</p>
+            </div>
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="100">
+                <div class="menu-header">
+                    <h3>Wagyu A5 Kobe</h3>
+                    <span class="price">185€</span>
+                </div>
+                <p class="menu-desc">Selado em pedra vulcânica, redução de trufa negra e cristais de sal Maldon.</p>
+            </div>
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="200">
+                <div class="menu-header">
+                    <h3>Lagosta Azul de Peniche</h3>
+                    <span class="price">155€</span>
+                </div>
+                <p class="menu-desc">Manteiga noisette, baunilha de Madagáscar e espuma de champanhe.</p>
+            </div>
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="300">
+                <div class="menu-header">
+                    <h3>Risotto de Açafrão Real</h3>
+                    <span class="price">95€</span>
+                </div>
+                <p class="menu-desc">Folha de ouro 24k comestível, espargos brancos e parmesão 36 meses.</p>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            <a href="#" class="btn-reserve">Ver Menu Completo</a>
+        </div>
+    </section>
+
+    <!-- Footer / Reservation -->
+    <footer id="reservas">
+        <div class="footer-logo">Pantera Negra</div>
+        <p style="margin-bottom: 20px; letter-spacing: 3px;">RESERVA OBRIGATÓRIA</p>
+        <div class="contact-info">
+            <p>Avenida da Liberdade, 1000 - Lisboa</p>
+            <p>+351 210 000 000</p>
+            <p>reservas@panteranegra.pt</p>
+        </div>
+        <div style="margin-top: 40px; color: var(--gold); font-size: 0.7rem; letter-spacing: 2px;">
+            &copy; 2023 PANTERA NEGRA - PRIVATE DINING
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Iniciar Animações
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Efeito do Navbar ao fazer Scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
