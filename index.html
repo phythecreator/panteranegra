@@ -3,374 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pantera Negra | Gastronomia de Elite</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
-    <!-- AOS Library for Animations -->
+    <title>Pantera Negra | Invicta Luxury Dining</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         :root {
-            --gold: #c5a059;
-            --dark-black: #0a0a0a;
-            --soft-black: #1a1a1a;
+            --gold: #d4af37;
+            --dark-gold: #996515;
+            --black: #050505;
+            --soft-black: #111;
             --white: #ffffff;
-            --gray: #888;
+            --glass: rgba(255, 255, 255, 0.05);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
 
         body {
-            background-color: var(--dark-black);
+            background-color: var(--black);
             color: var(--white);
             font-family: 'Montserrat', sans-serif;
-            line-height: 1.6;
             overflow-x: hidden;
+            /* Padrão sutil de azulejo luxuoso */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%3C#1a1a1a' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
         }
 
-        h1, h2, h3, .nav-logo {
-            font-family: 'Playfair Display', serif;
-            letter-spacing: 2px;
-        }
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
 
-        /* --- Navigation --- */
-        nav {
+        /* --- Header & Navigation --- */
+        header {
             position: fixed;
-            top: 0;
             width: 100%;
-            padding: 30px 10%;
+            z-index: 1000;
+            padding: 20px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 1000;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            background: linear-gradient(to bottom, black, transparent);
             transition: 0.5s;
         }
 
-        nav.scrolled {
-            padding: 15px 10%;
-            background: rgba(10, 10, 10, 0.95);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
-        }
+        header.scrolled { background: rgba(5, 5, 5, 0.95); padding: 15px 5%; border-bottom: 1px solid var(--dark-gold); }
 
-        .nav-logo {
-            font-size: 1.5rem;
-            color: var(--gold);
-            text-decoration: none;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
+        .logo { font-family: 'Playfair Display'; font-size: 1.8rem; color: var(--gold); text-decoration: none; font-weight: 900; letter-spacing: -1px; }
 
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin-left: 40px;
-        }
-
-        .nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--gold);
-        }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { color: var(--white); text-decoration: none; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; font-weight: 600; }
+        nav ul li a:hover { color: var(--gold); }
 
         /* --- Hero Section --- */
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
-                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('imagem_2026-04-20_200427155.png'); /* A TUA IMAGEM */
             background-size: cover;
             background-position: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+            background-attachment: fixed;
         }
 
-        .hero h1 {
-            font-size: 5rem;
-            margin-bottom: 20px;
-            font-style: italic;
-        }
+        .hero-content { text-align: center; z-index: 2; }
+        .hero-content h1 { font-family: 'Playfair Display'; font-size: 7vw; line-height: 1; margin-bottom: 10px; font-style: italic; }
+        .hero-content p { letter-spacing: 10px; text-transform: uppercase; font-weight: 200; color: var(--gold); }
 
-        .hero p {
-            font-size: 1.2rem;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            color: var(--gold);
-        }
-
-        .scroll-indicator {
+        /* --- Porto Illustration (SVG Animado) --- */
+        .porto-draw {
             position: absolute;
-            bottom: 30px;
-            animation: bounce 2s infinite;
+            bottom: 20px;
+            right: 50px;
+            width: 300px;
+            opacity: 0.4;
+            stroke: var(--gold);
+            stroke-width: 1;
+            fill: none;
         }
 
-        /* --- Sections General --- */
-        section {
-            padding: 100px 10%;
+        /* --- Menu Section --- */
+        .menu-section { padding: 100px 10%; background: var(--soft-black); position: relative; }
+        
+        .tabs { display: flex; justify-content: center; margin-bottom: 50px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .tab-btn { 
+            padding: 20px 40px; background: none; border: none; color: var(--white); 
+            font-family: 'Playfair Display'; font-size: 1.2rem; cursor: pointer; transition: 0.3s;
         }
+        .tab-btn.active { color: var(--gold); border-bottom: 2px solid var(--gold); }
 
-        .section-title {
+        .menu-container { display: none; grid-template-columns: 1fr 1fr; gap: 60px; animation: fadeIn 0.8s forwards; }
+        .menu-container.active { display: grid; }
+
+        .menu-item { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: baseline; }
+        .item-info h3 { font-family: 'Playfair Display'; font-size: 1.4rem; color: var(--gold); }
+        .item-info p { font-size: 0.8rem; color: #888; font-style: italic; }
+        .item-price { font-family: 'Playfair Display'; color: var(--gold); font-weight: bold; }
+
+        /* --- Porto Tribute --- */
+        .porto-tribute {
+            padding: 150px 10%;
             text-align: center;
-            margin-bottom: 80px;
+            background: linear-gradient(to bottom, #050505, #111);
         }
+        .porto-tribute h2 { font-family: 'Playfair Display'; font-size: 3rem; margin-bottom: 30px; }
+        .porto-tribute .divider { width: 100px; height: 2px; background: var(--gold); margin: 30px auto; }
 
-        .section-title h2 {
-            font-size: 3rem;
-            color: var(--gold);
+        /* --- Footer / Contact --- */
+        footer { padding: 80px 10%; border-top: 1px solid var(--dark-gold); background: #000; }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .footer-box h4 { color: var(--gold); text-transform: uppercase; margin-bottom: 20px; font-size: 0.8rem; letter-spacing: 2px; }
+        
+        input, textarea {
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid #333;
+            color: white; padding: 10px 0; margin-bottom: 20px; outline: none; transition: 0.3s;
         }
+        input:focus { border-bottom: 1px solid var(--gold); }
 
-        .section-title span {
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 4px;
-            color: var(--gray);
+        .btn-gold {
+            background: var(--gold); color: black; padding: 15px 30px; 
+            text-decoration: none; text-transform: uppercase; font-weight: bold;
+            font-size: 0.7rem; letter-spacing: 2px; transition: 0.4s; display: inline-block;
         }
+        .btn-gold:hover { background: white; transform: translateY(-5px); }
 
-        /* --- About Section --- */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .about-text p {
-            margin-bottom: 20px;
-            color: #ccc;
-            font-size: 1.1rem;
-        }
-
-        .about-image img {
-            width: 100%;
-            border: 1px solid var(--gold);
-            padding: 15px;
-        }
-
-        /* --- Menu Teaser --- */
-        .menu-preview {
-            background-color: var(--soft-black);
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .menu-item {
-            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
-            padding-bottom: 20px;
-            transition: 0.4s;
-        }
-
-        .menu-item:hover {
-            border-bottom: 1px solid var(--gold);
-        }
-
-        .menu-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .menu-header h3 {
-            color: var(--gold);
-            font-size: 1.4rem;
-        }
-
-        .price {
-            font-family: 'Playfair Display', serif;
-        }
-
-        .menu-desc {
-            font-size: 0.9rem;
-            color: var(--gray);
-            font-style: italic;
-        }
-
-        /* --- Reservation Button --- */
-        .btn-reserve {
-            display: inline-block;
-            padding: 15px 40px;
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.8rem;
-            transition: 0.5s;
-            margin-top: 40px;
-        }
-
-        .btn-reserve:hover {
-            background-color: var(--gold);
-            color: var(--dark-black);
-        }
-
-        /* --- Footer --- */
-        footer {
-            padding: 60px 10%;
-            background-color: #050505;
-            text-align: center;
-            border-top: 1px solid rgba(197, 160, 89, 0.1);
-        }
-
-        .footer-logo {
-            font-size: 2rem;
-            color: var(--gold);
-            margin-bottom: 20px;
-        }
-
-        .contact-info {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-            40% {transform: translateY(-10px);}
-            60% {transform: translateY(-5px);}
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 3rem; }
-            .about-content { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
+        /* Responsive */
+        @media (max-width: 900px) {
+            .menu-container { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 15vw; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <a href="#" class="nav-logo">Pantera Negra</a>
-        <ul class="nav-links">
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#sobre">O Conceito</a></li>
-            <li><a href="#menu">Menu</a></li>
-            <li><a href="#reservas">Reservas</a></li>
-        </ul>
-    </nav>
+    <header id="header">
+        <a href="#" class="logo">PANTERA NEGRA</a>
+        <nav>
+            <ul>
+                <li><a href="#menu">O Menu</a></li>
+                <li><a href="#porto">A Invicta</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#reservas">Reservas</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="inicio">
-        <div data-aos="fade-up" data-aos-duration="1500">
-            <p>A Experiência Suprema</p>
+    <section class="hero">
+        <div class="hero-content" data-aos="zoom-out" data-aos-duration="2000">
+            <p>O Porto em Alta Gastronomia</p>
             <h1>Pantera Negra</h1>
-            <a href="#reservas" class="btn-reserve">Reservar Mesa</a>
+            <a href="#reservas" class="btn-gold">Garantir Lugar</a>
         </div>
-        <div class="scroll-indicator">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c5a059" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+
+        <!-- Desenho Animado do Porto (SVG) -->
+        <svg class="porto-draw" viewBox="0 0 200 100">
+            <!-- Simbolização minimalista da Ponte D. Luis e Ribeira -->
+            <path d="M10,80 Q100,20 190,80 M10,85 L190,85 M50,80 L50,40 M150,80 L150,40" stroke-dasharray="500" stroke-dashoffset="500">
+                <animate attributeName="stroke-dashoffset" from="500" to="0" dur="4s" fill="freeze" />
+            </path>
+            <text x="70" y="95" fill="var(--gold)" font-size="5" font-family="Montserrat">PORTO, PORTUGAL</text>
+        </svg>
+    </section>
+
+    <section class="porto-tribute" id="porto">
+        <div data-aos="fade-up">
+            <span>Sinfonia de Granito e Ouro</span>
+            <h2>Onde o Douro Encontra a Pantera</h2>
+            <div class="divider"></div>
+            <p style="max-width: 700px; margin: 0 auto; color: #aaa; font-weight: 300; line-height: 2;">
+                Situado no coração da Foz do Douro, o Pantera Negra nasce da fusão entre a força bruta da cidade do Porto e a sofisticação da gastronomia molecular. Um refúgio secreto para os amantes do luxo absoluto.
+            </p>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="sobre">
-        <div class="section-title" data-aos="fade-up">
-            <span>Essência</span>
-            <h2>Onde a Noite Ganha Sabor</h2>
+    <section class="menu-section" id="menu">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openMenu(event, 'entradas')">Entradas</button>
+            <button class="tab-btn" onclick="openMenu(event, 'pratos')">Pratos Principais</button>
+            <button class="tab-btn" onclick="openMenu(event, 'vinhos')">Garrafeira</button>
         </div>
-        <div class="about-content">
-            <div class="about-image" data-aos="fade-right">
-                <img src="https://images.unsplash.com/photo-1550966841-3962fca89658?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Luxuoso">
-            </div>
-            <div class="about-text" data-aos="fade-left">
-                <p>No Pantera Negra, não servimos apenas refeições; orquestramos experiências sensoriais privadas para os paladares mais exigentes do mundo.</p>
-                <p>Com um design inspirado na elegância furtiva e no mistério da pantera, o nosso espaço oferece uma atmosfera de exclusividade absoluta, onde o brilho do ouro encontra a profundidade do ébano.</p>
-                <p>Cada ingrediente é selecionado sob critérios de raridade e frescura inigualáveis, transformados em obras de arte pelo nosso Chef Executivo.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- Menu Teaser -->
-    <section class="menu-preview" id="menu">
-        <div class="section-title" data-aos="fade-up">
-            <span>Seleção do Chef</span>
-            <h2>Degustação Assinatura</h2>
-        </div>
-        <div class="menu-grid">
-            <div class="menu-item" data-aos="zoom-in">
-                <div class="menu-header">
-                    <h3>Caviar Almas Ouro</h3>
-                    <span class="price">240€</span>
+        <!-- Entradas -->
+        <div id="entradas" class="menu-container active">
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Ostra da Ria em Ouro</h3>
+                    <p>Com pérolas de pepino e gin naperon.</p>
                 </div>
-                <p class="menu-desc">Reserva especial, servido com blinis de trigo sarraceno e creme fraiche artesanal.</p>
+                <span class="item-price">45€</span>
             </div>
-            <div class="menu-item" data-aos="zoom-in" data-aos-delay="100">
-                <div class="menu-header">
-                    <h3>Wagyu A5 Kobe</h3>
-                    <span class="price">185€</span>
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Carpaccio de Wagyu</h3>
+                    <p>Trufa negra fresca, pinhão torrado e flor de sal de Aveiro.</p>
                 </div>
-                <p class="menu-desc">Selado em pedra vulcânica, redução de trufa negra e cristais de sal Maldon.</p>
+                <span class="item-price">62€</span>
             </div>
-            <div class="menu-item" data-aos="zoom-in" data-aos-delay="200">
-                <div class="menu-header">
-                    <h3>Lagosta Azul de Peniche</h3>
-                    <span class="price">155€</span>
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Foie Gras de Ébano</h3>
+                    <p>Redução de Vinho do Porto Vintage e pó de carvão ativado.</p>
                 </div>
-                <p class="menu-desc">Manteiga noisette, baunilha de Madagáscar e espuma de champanhe.</p>
+                <span class="item-price">58€</span>
             </div>
-            <div class="menu-item" data-aos="zoom-in" data-aos-delay="300">
-                <div class="menu-header">
-                    <h3>Risotto de Açafrão Real</h3>
-                    <span class="price">95€</span>
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Vieiras Grelhadas</h3>
+                    <p>Creme de couve-flor e ovas de Beluga.</p>
                 </div>
-                <p class="menu-desc">Folha de ouro 24k comestível, espargos brancos e parmesão 36 meses.</p>
+                <span class="item-price">55€</span>
             </div>
         </div>
-        <div style="text-align: center;">
-            <a href="#" class="btn-reserve">Ver Menu Completo</a>
-        </div>
-    </section>
 
-    <!-- Footer / Reservation -->
-    <footer id="reservas">
-        <div class="footer-logo">Pantera Negra</div>
-        <p style="margin-bottom: 20px; letter-spacing: 3px;">RESERVA OBRIGATÓRIA</p>
-        <div class="contact-info">
-            <p>Avenida da Liberdade, 1000 - Lisboa</p>
-            <p>+351 210 000 000</p>
-            <p>reservas@panteranegra.pt</p>
-        </div>
-        <div style="margin-top: 40px; color: var(--gold); font-size: 0.7rem; letter-spacing: 2px;">
-            &copy; 2023 PANTERA NEGRA - PRIVATE DINING
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // Iniciar Animações
-        AOS.init({
-            duration: 1000,
-            once: true
-        });
-
-        // Efeito do Navbar ao fazer Scroll
-        window.addEventListener('scroll', function() {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-        });
-    </script>
-</body>
-</html>
+        <!-- Pratos Principais -->
+        <div id="pratos" class="menu-container">
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Robalo do Mar com Crosta</h3>
+                    <p>Embalado em algas, risoto de plâncton e limão caviar.</p>
